@@ -9,7 +9,8 @@ import SpeedInsights from '@vercel/speed-insights/astro';
 import SEO from '../components/SEO.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
 const cop = (n: number) => '$' + n.toLocaleString('es-CO');
-const cafes = products.filter(p => p.category === 'cafe' && !['bourbon', 'sl28'].includes(p.id));
+const cafes = products.filter(p => p.category === 'cafe' && !p.collection && !['bourbon', 'sl28'].includes(p.id));
+const navidad = products.filter(p => p.category === 'cafe' && p.collection === 'navidad');
 const availableCafeCount = cafes.filter(p => p.available !== false).length;
 const cafeCount = availableCafeCount === 1 ? 'Un café' : `${new Intl.NumberFormat('es-CO').format(availableCafeCount)} cafés`;
 const shippingStartLabel = formatDate(config.shippingStartsAt, { day: 'numeric', month: 'long' });
@@ -36,7 +37,7 @@ const filtros = products.filter(p => p.category === 'filtro');
     <a class="logo" href="#top" aria-label={config.brand}><img src="/opposite-logo.svg" alt="ØPPOSITE" /></a>
     <button class="menu-toggle" id="nav-toggle" aria-label="Abrir menú" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav id="main-nav">
-      <a href="#cafes">Cafés</a><a href="#metodos">Métodos</a><a href="#filtros">Filtros</a><a href="/nosotros">Nosotros</a>
+      <a href="#cafes">Cafés</a><a href="#navidad">Navidad</a><a href="#metodos">Métodos</a><a href="#filtros">Filtros</a><a href="/nosotros">Nosotros</a>
     </nav>
     <button class="cartbtn" id="open-cart">Carrito <b id="count">0</b></button>
   </header>
@@ -97,6 +98,43 @@ const filtros = products.filter(p => p.category === 'filtro');
         ))}
       </div>
       <p class="shipping-summary">{shippingSummary} El costo exacto aparece al indicar el destino.</p>
+    </section>
+
+    <section id="navidad" class="block christmas">
+      <p class="small">Edición limitada · 3 cafés</p>
+      <h2>Navidad</h2>
+      <p class="christmas-intro">Esta Navidad llegan tres cafés, tres perfiles diferentes y una misma idea: disfrutar la temporada a través de una taza.</p>
+      <div class="grid cafes">
+        {navidad.map(p => (
+          <article class="card cafe christmas-card">
+            <div class="photo"><ResponsiveImage src={p.img} alt={p.imageAlt || p.name} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div>
+            <div class="label">
+              <p class="small">{p.tag}</p><h3>{p.name}</h3><div class="rule"><i></i></div>
+              <dl><dt>Variedad</dt><dd>{p.variety}</dd><dt>Proceso</dt><dd>{p.process}</dd><dt>Productor</dt><dd>{p.producer}</dd><dt>Finca</dt><dd>{p.farm}</dd></dl>
+              <p class="small">{p.origin}</p>
+              <p class="expectation">{p.expectation}</p>
+              <div class="buy"><span class="price">{cop(p.price)} <small>· 250 g</small></span><a class="btn" href={`/cafes/${p.id}`}>Conocer café</a></div>
+              <label class="size-picker">Presentación
+                <select data-size-picker data-id={p.id}>
+                  <option value="250" data-price={p.price}>250 g · {cop(p.price)}</option>
+                  <option value="340" data-price={p.price340}>340 g · {cop(p.price340 || p.price)}</option>
+                </select>
+              </label>
+              <label class="grind-picker">Preparación
+                <select data-grind-picker><option value="bean">Grano entero · sin moler</option><option value="fine">Molienda fina · espresso</option><option value="medium">Molienda media · V60, AeroPress u Origami</option><option value="coarse">Molienda gruesa · prensa francesa</option></select>
+              </label>
+              <button class="btn add reserve" data-id={p.id} data-size="250">Reservar · 250 g</button>
+            </div>
+          </article>
+        ))}
+      </div>
+      <aside class="collection-offer">
+        <div><p class="small">🎁 Lleva la colección completa</p><h3>Los tres cafés, juntos</h3></div>
+        <p>3 × 250 g <s>{cop(176000)}</s> <strong>{cop(165000)}</strong></p>
+        <p>3 × 340 g <s>{cop(215000)}</s> <strong>{cop(200000)}</strong></p>
+        <p class="limited-note">Unidades limitadas por variedad.</p>
+        <a class="btn" href={`https://wa.me/${config.whatsapp}?text=${encodeURIComponent('Hola, quiero separar la colección completa ØPPOSITE Christmas Drop. ¿Me ayudan con el pedido?')}`} target="_blank" rel="noopener">Separar colección por WhatsApp</a>
+      </aside>
     </section>
 
     <section class="brand-intro" aria-labelledby="brand-intro-title">
@@ -410,6 +448,22 @@ const filtros = products.filter(p => p.category === 'filtro');
     .block.alt{background:var(--night);color:var(--cream)}
     .block.alt2{background:var(--teal)}
     .block.alt>*,.block.alt2>*{max-width:72rem;margin-inline:auto}
+    .block.christmas{max-width:none;background:#173b2b;color:#f4ecdc}
+    .block.christmas>*{max-width:72rem;margin-inline:auto}
+    .block.christmas h2{color:#f4ecdc;margin-bottom:.65rem}
+    .christmas-intro{max-width:40rem!important;margin:0 auto 2rem!important;color:#e4d7bd}
+    .christmas-card .photo{background:#f4ecdc}
+    .christmas-card .photo img{object-fit:contain}
+    .christmas-card .small{color:#c7a968}
+    .christmas-card .coming-soon{color:#c7a968}
+    .christmas-card .expectation{margin:.6rem 0;font-size:.88rem}
+    .collection-offer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.5rem;margin:2rem auto 0;padding:1.35rem 1.5rem;border:1px solid #c7a968;border-radius:1rem;background:#102f22}
+    .collection-offer h3{font:700 1.35rem "Source Serif 4",Georgia,serif}
+    .collection-offer .small{margin-bottom:.25rem;color:#c7a968}
+    .collection-offer strong{display:block;font:800 1.5rem "Source Serif 4",Georgia,serif;color:#f4ecdc}
+    .collection-offer s{color:#c7a968}
+    .collection-offer .limited-note{font-size:.8rem}
+    .collection-offer .btn{background:#c7a968;color:#173b2b}
     .grid{display:grid;gap:1.5rem}
     .cafes{grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
     .simple{grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}

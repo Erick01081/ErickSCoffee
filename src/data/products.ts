@@ -13,6 +13,7 @@ export type Product = {
   tag?: string; process?: string; producer?: string; farm?: string; origin?: string;
   why?: string; expectation?: string;
   theme?: 'sol' | 'arco' | 'olas' | 'aji';
+  collection?: 'navidad';
 };
 
 export const products: Product[] = [
@@ -46,6 +47,25 @@ export const products: Product[] = [
     why: 'Nos ganó la curiosidad desde el nombre: Bourbon Ají, cultivado por Jhonatan Nieto y Johanny González en la finca Nuevo Sol. Es un café de proceso natural que nos entusiasma compartir contigo por su carácter y profundidad en taza.',
     expectation: 'Imaginamos una taza con carácter, donde la dulzura de los frutos rojos se cruza con notas profundas de chocolate. Tómalo como una invitación, no como un mapa: cada preparación tiene algo distinto que contar.',
     producer: 'Jhonatan Nieto & Johanny González', farm: 'Nuevo Sol', origin: 'Pitalito, Huila · 1.600 msnm' },
+
+  { id: 'navidad-geisha', category: 'cafe', collection: 'navidad', name: 'Geisha', price: 64000, price340: 77000,
+    variety: 'Geisha', img: '/navidad/opposite_navidad_blanco_geisha.svg', imageAlt: 'Etiqueta navideña ØPPOSITE para Geisha Blanco',
+    tag: 'Navidad · Christmas drop · 01 / 03', process: 'Lavado avanzado · fermentación con mosto',
+    producer: 'Oswaldo Toro', farm: 'Los Cedros', origin: 'Bruselas, Pitalito, Huila',
+    why: 'Un Geisha de la finca Los Cedros, producido por Oswaldo Toro para la colección navideña.',
+    expectation: 'Delicado y floral, con notas de jazmín y vainilla.' },
+  { id: 'navidad-java', category: 'cafe', collection: 'navidad', name: 'Java · Verde', price: 56000, price340: 69000,
+    variety: 'Java', img: '/navidad/opposite_navidad_verde_java.svg', imageAlt: 'Etiqueta navideña ØPPOSITE para Java Verde',
+    tag: 'Navidad · Christmas drop · 02 / 03', process: 'Lavado avanzado · fermentación con mosto',
+    producer: 'Jhonatan Nieto y Jhoanny González', farm: 'Nuevo Sol', origin: 'Palmar de Criollo, Pitalito, Huila',
+    why: 'Un Java de la finca Nuevo Sol, producido por Jhonatan Nieto y Jhoanny González para la colección navideña.',
+    expectation: 'Muy herbal y cítrico, con notas de limoncillo y una frescura que nos encantó.' },
+  { id: 'navidad-bourbon-rojo', category: 'cafe', collection: 'navidad', name: 'Bourbon Rojo', price: 56000, price340: 69000,
+    variety: 'Bourbon Rojo', img: '/navidad/opposite_navidad_rojo_bourbon.svg', imageAlt: 'Etiqueta navideña ØPPOSITE para Bourbon Rojo',
+    tag: 'Navidad · Christmas drop · 03 / 03', process: 'Lavado avanzado · fermentación con mosto',
+    producer: 'Jhonatan Nieto y Jhoanny González', farm: 'Nuevo Sol', origin: 'Palmar de Criollo, Pitalito, Huila',
+    why: 'Un Bourbon Rojo de la finca Nuevo Sol, producido por Jhonatan Nieto y Jhoanny González para la colección navideña.',
+    expectation: 'Cereza, frambuesa y un perfil frutal que recuerda a un vino de Navidad.' },
 
   { id: 'kalita', category: 'metodo', name: 'Kalita Wave 155', price: 155000, img: '/img/kalita-wave.jpg', note: 'Dripper de fondo plano tamaño 155, pensado para una extracción pareja.' },
 
