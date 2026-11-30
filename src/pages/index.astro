@@ -129,11 +129,16 @@ const filtros = products.filter(p => p.category === 'filtro');
         ))}
       </div>
       <aside class="collection-offer">
-        <div><p class="small">🎁 Lleva la colección completa</p><h3>Los tres cafés, juntos</h3></div>
-        <p>3 × 250 g <s>{cop(176000)}</s> <strong>{cop(165000)}</strong></p>
-        <p>3 × 340 g <s>{cop(215000)}</s> <strong>{cop(200000)}</strong></p>
-        <p class="limited-note">Unidades limitadas por variedad.</p>
-        <a class="btn" href={`https://wa.me/${config.whatsapp}?text=${encodeURIComponent('Hola, quiero separar la colección completa ØPPOSITE Christmas Drop. ¿Me ayudan con el pedido?')}`} target="_blank" rel="noopener">Separar colección por WhatsApp</a>
+        <div class="collection-copy">
+          <p class="small">🎁 Colección de Navidad</p>
+          <h3>Los tres cafés, juntos</h3>
+          <p>Unidades limitadas por variedad.</p>
+        </div>
+        <div class="bundle-prices" aria-label="Precios de la colección completa">
+          <div class="bundle-price"><span>3 bolsas · 250 g</span><s>{cop(176000)}</s><strong>{cop(165000)}</strong></div>
+          <div class="bundle-price"><span>3 bolsas · 340 g</span><s>{cop(215000)}</s><strong>{cop(200000)}</strong></div>
+        </div>
+        <a class="btn collection-cta" href={`https://wa.me/${config.whatsapp}?text=${encodeURIComponent('Hola, quiero separar la colección completa ØPPOSITE Christmas Drop. ¿Me ayudan con el pedido?')}`} target="_blank" rel="noopener">Separar colección por WhatsApp</a>
       </aside>
     </section>
 
@@ -469,13 +474,18 @@ const filtros = products.filter(p => p.category === 'filtro');
     .christmas-card .btn{background:var(--christmas-accent);color:#1a120d}
     .christmas-card .size-picker select,.christmas-card .grind-picker select{border-color:var(--christmas-accent)}
     .christmas-card .expectation{margin:.6rem 0;font-size:.88rem}
-    .collection-offer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.5rem;margin:2rem auto 0;padding:1.35rem 1.5rem;border:1px solid #c7a968;border-radius:1rem;background:#102f22}
-    .collection-offer h3{font:700 1.35rem "Source Serif 4",Georgia,serif}
-    .collection-offer .small{margin-bottom:.25rem;color:#c7a968}
-    .collection-offer strong{display:block;font:800 1.5rem "Source Serif 4",Georgia,serif;color:#f4ecdc}
-    .collection-offer s{color:#c7a968}
-    .collection-offer .limited-note{font-size:.8rem}
-    .collection-offer .btn{background:#c7a968;color:#173b2b}
+    .collection-offer{display:grid;grid-template-columns:minmax(13rem,1fr) minmax(19rem,1.5fr) auto;align-items:center;gap:1.25rem;margin:2rem auto 0;padding:1.5rem;border:1px solid #c7a968;border-radius:1rem;background:#102f22}
+    .collection-copy .small{margin-bottom:.4rem;color:#c7a968}
+    .collection-copy h3{font:700 1.35rem/1.15 "Source Serif 4",Georgia,serif;color:#f4ecdc}
+    .collection-copy>p:last-child{margin-top:.55rem;color:#e4d7bd;font-size:.8rem}
+    .bundle-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+    .bundle-price{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.1rem .6rem;padding:.75rem .85rem;border:1px solid #ffffff35;border-radius:.7rem;background:#ffffff08}
+    .bundle-price span{grid-column:1/-1;font-size:.8rem;font-weight:700;color:#e4d7bd}
+    .bundle-price s{font-size:.78rem;color:#c7a968}
+    .bundle-price strong{justify-self:end;font:800 1.35rem/1.1 "Source Serif 4",Georgia,serif;color:#f4ecdc}
+    .collection-offer .collection-cta{max-width:14rem;text-align:center;background:#c7a968;color:#173b2b}
+    @media(max-width:850px){.collection-offer{grid-template-columns:1fr}.bundle-prices{max-width:38rem}.collection-offer .collection-cta{max-width:none;justify-self:start}}
+    @media(max-width:520px){.bundle-prices{grid-template-columns:1fr}.collection-offer{padding:1.15rem}.collection-offer .collection-cta{width:100%}}
     .grid{display:grid;gap:1.5rem}
     .cafes{grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
     .simple{grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
