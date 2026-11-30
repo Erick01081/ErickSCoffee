@@ -106,7 +106,7 @@ const filtros = products.filter(p => p.category === 'filtro');
       <p class="christmas-intro">Esta Navidad llegan tres cafés, tres perfiles diferentes y una misma idea: disfrutar la temporada a través de una taza.</p>
       <div class="grid cafes">
         {navidad.map(p => (
-          <article class="card cafe christmas-card">
+          <article class:list={['card', 'cafe', 'christmas-card', `christmas-${p.id.slice('navidad-'.length)}`]}>
             <div class="photo"><ResponsiveImage src={p.img} alt={p.imageAlt || p.name} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div>
             <div class="label">
               <p class="small">{p.tag}</p><h3>{p.name}</h3><div class="rule"><i></i></div>
@@ -453,16 +453,21 @@ const filtros = products.filter(p => p.category === 'filtro');
     .block.christmas h2{color:#f4ecdc;margin-bottom:.65rem}
     .block.christmas>.small{color:#dfc476}
     .christmas-intro{max-width:40rem!important;margin:0 auto 2rem!important;color:#e4d7bd}
-    .christmas-card .photo{background:#f4ecdc}
-    .christmas-card .photo img{object-fit:contain}
-    .christmas-card .label{background:#efe6d2;color:#1a120d;outline-color:#c7a968}
-    .christmas-card h3{color:#173b2b}
-    .christmas-card .rule{color:#b08a3c}
-    .christmas-card dt,.christmas-card .size-picker,.christmas-card .grind-picker{color:#73571e}
-    .christmas-card .price{color:#1a120d}
-    .christmas-card .price small{color:#62584c}
-    .christmas-card .small{color:#c7a968}
-    .christmas-card .coming-soon{color:#c7a968}
+    .christmas-card{--christmas-bg:#eee8dc;--christmas-ink:#211b16;--christmas-accent:#8b6b31;background:var(--christmas-bg);color:var(--christmas-ink);border:1px solid color-mix(in srgb,var(--christmas-accent) 45%,transparent)}
+    .christmas-card.christmas-java{--christmas-bg:#143e2d;--christmas-ink:#f4ecdc;--christmas-accent:#c7d781}
+    .christmas-card.christmas-bourbon-rojo{--christmas-bg:#761b30;--christmas-ink:#fff1df;--christmas-accent:#e4bd72}
+    .christmas-card .photo{height:16rem;aspect-ratio:auto;background:var(--christmas-bg)}
+    .christmas-card .photo:after{display:none}
+    .christmas-card .photo img{object-fit:contain;padding:.65rem}
+    .christmas-card .label{margin:0!important;padding:1.15rem 1.35rem 1.4rem;background:var(--christmas-bg);color:var(--christmas-ink);outline:0;border-top:1px solid color-mix(in srgb,var(--christmas-accent) 45%,transparent);border-radius:0;text-align:left}
+    .christmas-card h3{color:var(--christmas-ink);font-size:1.75rem}
+    .christmas-card .rule{color:var(--christmas-accent);margin:.7rem 0}
+    .christmas-card dt,.christmas-card .size-picker,.christmas-card .grind-picker,.christmas-card .small{color:var(--christmas-accent)}
+    .christmas-card dd{color:var(--christmas-ink)}
+    .christmas-card .price,.christmas-card .expectation{color:var(--christmas-ink)}
+    .christmas-card .price small{color:var(--christmas-ink);opacity:.75}
+    .christmas-card .btn{background:var(--christmas-accent);color:#1a120d}
+    .christmas-card .size-picker select,.christmas-card .grind-picker select{border-color:var(--christmas-accent)}
     .christmas-card .expectation{margin:.6rem 0;font-size:.88rem}
     .collection-offer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.5rem;margin:2rem auto 0;padding:1.35rem 1.5rem;border:1px solid #c7a968;border-radius:1rem;background:#102f22}
     .collection-offer h3{font:700 1.35rem "Source Serif 4",Georgia,serif}
@@ -480,6 +485,8 @@ const filtros = products.filter(p => p.category === 'filtro');
     .cafe.arco{--bg:var(--night);--accent:var(--pink)}
     .cafe.olas{--bg:var(--wine);--accent:var(--wine)}
     .cafe.aji{--bg:#2A0A18;--accent:#D9A441}
+    .cafe.christmas-card{background:var(--christmas-bg);color:var(--christmas-ink)}
+    .cafe.christmas-card h3{color:var(--christmas-ink)}
     .cafe.sol .rule{color:var(--orange)} .cafe.arco .rule{color:var(--green)}
     .photo{position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--bg)}
     .photo picture{position:absolute;inset:0}
