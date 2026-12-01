@@ -179,12 +179,15 @@ const christmasStyle = coffee.collection === 'navidad' ? `christmas-${coffee.id.
       const slides = [...galleryTrack.querySelectorAll('.coffee-slide')];
       const dots = [...document.querySelectorAll('.gallery-dot')];
       let activeSlide = 0;
-      function showSlide(index) {
+      function updateSlide(index) {
         activeSlide = (index + slides.length) % slides.length;
-        galleryTrack.scrollTo({ left: activeSlide * galleryTrack.clientWidth, behavior: 'smooth' });
         slides.forEach((slide, i) => { slide.setAttribute('aria-hidden', String(i !== activeSlide)); slide.toggleAttribute('inert', i !== activeSlide); });
         dots.forEach((dot, i) => { dot.classList.toggle('active', i === activeSlide); if (i === activeSlide) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
         document.querySelector('#gallery-status').textContent = `Imagen ${activeSlide + 1} de ${slides.length}`;
+      }
+      function showSlide(index) {
+        updateSlide(index);
+        galleryTrack.scrollTo({ left: activeSlide * galleryTrack.clientWidth, behavior: 'smooth' });
       }
       document.querySelector('.gallery-prev')?.addEventListener('click', () => showSlide(activeSlide - 1));
       document.querySelector('.gallery-next')?.addEventListener('click', () => showSlide(activeSlide + 1));
@@ -193,9 +196,13 @@ const christmasStyle = coffee.collection === 'navidad' ? `christmas-${coffee.id.
         if (event.key === 'ArrowRight') { event.preventDefault(); showSlide(activeSlide + 1); }
         if (event.key === 'ArrowLeft') { event.preventDefault(); showSlide(activeSlide - 1); }
       });
+      let scrollTimer;
       galleryTrack.addEventListener('scroll', () => {
-        const index = Math.round(galleryTrack.scrollLeft / galleryTrack.clientWidth);
-        if (index !== activeSlide) showSlide(index);
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(() => {
+          const index = Math.round(galleryTrack.scrollLeft / galleryTrack.clientWidth);
+          if (index !== activeSlide) updateSlide(index);
+        }, 100);
       }, { passive: true });
     }
     const sizePicker = document.querySelector('#coffee-size');
