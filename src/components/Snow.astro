@@ -1,0 +1,15 @@
+---
+// Nieve decorativa 100% CSS (sin JS). Respeta prefers-reduced-motion.
+// El color se controla con la variable --flake en el contenedor padre.
+---
+<div class="snow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<style is:global>
+  .snow{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent)}
+  .snow i{--t:240px;position:absolute;left:0;right:0;top:calc(var(--t) * -1);height:calc(100% + var(--t));background-repeat:repeat;background-size:var(--t) var(--t);animation:xmas-fall var(--d,26s) linear infinite;will-change:transform}
+  .snow i:nth-child(1){--t:240px;--d:24s;opacity:.85;background-image:radial-gradient(2.2px 2.2px at 30px 40px,var(--flake,#fff),transparent),radial-gradient(1.6px 1.6px at 130px 150px,var(--flake,#fff),transparent),radial-gradient(2px 2px at 205px 95px,var(--flake,#fff),transparent)}
+  .snow i:nth-child(2){--t:360px;--d:38s;opacity:.55;background-image:radial-gradient(2.6px 2.6px at 60px 80px,var(--flake,#fff),transparent),radial-gradient(2px 2px at 210px 250px,var(--flake,#fff),transparent),radial-gradient(1.8px 1.8px at 310px 140px,var(--flake,#fff),transparent)}
+  .snow i:nth-child(3){--t:520px;--d:58s;opacity:.4;background-image:radial-gradient(3.4px 3.4px at 120px 110px,var(--flake,#fff),transparent),radial-gradient(3px 3px at 400px 380px,var(--flake,#fff),transparent)}
+  @keyframes xmas-fall{to{transform:translate3d(0,var(--t),0)}}
+  @media (prefers-reduced-motion:reduce){.snow i{animation:none}}
+</style>
