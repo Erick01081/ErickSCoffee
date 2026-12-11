@@ -131,16 +131,18 @@ const filtros = products.filter(p => p.category === 'filtro');
               <p class="small origin">{p.origin}</p>
               <p class="expectation">{p.expectation}</p>
               <div class="buy"><span class="price">{cop(p.price)} <small>· 250 g</small></span><a class="btn" href={`/cafes/${p.id}`}>Conocer café</a></div>
-              <label class="size-picker">Presentación
+              {p.available !== false && <label class="size-picker">Presentación
                 <select data-size-picker data-id={p.id}>
                   <option value="250" data-price={p.price}>250 g · {cop(p.price)}</option>
                   <option value="340" data-price={p.price340}>340 g · {cop(p.price340 || p.price)}</option>
                 </select>
-              </label>
-              <label class="grind-picker">Preparación
+              </label>}
+              {p.available !== false && <label class="grind-picker">Preparación
                 <select data-grind-picker><option value="bean">Grano entero · sin moler</option><option value="fine">Molienda fina · espresso</option><option value="medium">Molienda media · V60, AeroPress u Origami</option><option value="coarse">Molienda gruesa · prensa francesa</option></select>
-              </label>
-              <button class="btn add reserve" data-id={p.id} data-size="250">Reservar · 250 g</button>
+              </label>}
+              {p.available !== false
+                ? <button class="btn add reserve" data-id={p.id} data-size="250">Reservar · 250 g</button>
+                : <p class="coming-soon" role="status">Agotado</p>}
             </div>
           </article>
         ))}
@@ -261,6 +263,10 @@ const filtros = products.filter(p => p.category === 'filtro');
     const fmt = n => '$' + n.toLocaleString('es-CO');
     let cart = {};
     try { cart = JSON.parse(localStorage.getItem('cart') || '{}'); } catch {}
+    for (const key of Object.keys(cart)) {
+      const product = products.find(item => item.id === key.split('::')[0]);
+      if (!product || product.available === false) delete cart[key];
+    }
     const $ = s => document.querySelector(s);
     const dlg = $('#cart');
     const header = document.querySelector('.top');

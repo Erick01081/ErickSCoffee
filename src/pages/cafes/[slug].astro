@@ -99,7 +99,7 @@ const christmasStyle = coffee.collection === 'navidad' ? `christmas-${coffee.id.
         {coffee.available !== false && <p class="price" id="coffee-price">{cop(coffee.price)} <small>· 250 g</small></p>}
         {coffee.available !== false
           ? <button class="btn add-coffee" id="add-coffee" type="button" data-id={coffee.id}>Agregar bolsa de 250 g al carrito</button>
-          : <p class="coming-soon" role="status">Próximamente</p>}
+          : <p class="coming-soon" role="status">{coffee.id === 'navidad-geisha' ? 'Agotado' : 'Próximamente'}</p>}
         {coffee.available !== false && <p class="shipping-summary">{shippingSummary}</p>}
         <a class="catalog-link" href="/#cafes">Seguir viendo cafés</a>
       </div>

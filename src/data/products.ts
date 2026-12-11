@@ -48,7 +48,7 @@ export const products: Product[] = [
     expectation: 'Imaginamos una taza con carácter, donde la dulzura de los frutos rojos se cruza con notas profundas de chocolate. Tómalo como una invitación, no como un mapa: cada preparación tiene algo distinto que contar.',
     producer: 'Jhonatan Nieto & Johanny González', farm: 'Nuevo Sol', origin: 'Pitalito, Huila · 1.600 msnm' },
 
-  { id: 'navidad-geisha', category: 'cafe', collection: 'navidad', name: 'Geisha', price: 64000, price340: 77000,
+  { id: 'navidad-geisha', category: 'cafe', collection: 'navidad', name: 'Geisha', available: false, price: 64000, price340: 77000,
     variety: 'Geisha', img: '/navidad/opposite_navidad_blanco_geisha.svg', imageAlt: 'Etiqueta navideña ØPPOSITE para Geisha Blanco',
     tag: 'Navidad · Christmas drop · 01 / 03', process: 'Lavado avanzado · fermentación con mosto',
     producer: 'Oswaldo Toro', farm: 'Los Cedros', origin: 'Bruselas, Pitalito, Huila',
