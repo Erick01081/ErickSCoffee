@@ -104,6 +104,10 @@ const filtros = products.filter(p => p.category === 'filtro');
         ))}
       </div>
       <p class="shipping-summary">{shippingSummary} El costo exacto aparece al indicar el destino.</p>
+      <aside class="coffee-offer" aria-label="Descuento por varios cafés">
+        <div><p class="small">Un café sabe bien. Dos, aún mejor.</p><p>Pregunta por el precio especial al llevar dos cafés o al combinar tu pedido con Ombligón Amarillo o Bourbon Ají.</p></div>
+        <a href={`https://wa.me/${config.whatsapp}?text=${encodeURIComponent('Hola, quisiera conocer el precio especial por llevar dos cafés o combinarlos con Ombligón Amarillo o Bourbon Ají.')}`} target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
+      </aside>
     </section>
 
     <section id="navidad" class="block christmas">
@@ -643,6 +647,10 @@ const filtros = products.filter(p => p.category === 'filtro');
     .grind-picker select{width:min(70%,19rem);padding:.55rem .7rem;border:1px solid currentColor;border-radius:.6rem;background:var(--cream);color:var(--ink);font:600 .85rem Archivo;letter-spacing:normal;text-transform:none}
     .reserve{margin-top:.6rem;align-self:stretch}
     .coming-soon{margin-top:.6rem;color:var(--wine);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .coffee-offer{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.5rem;padding:1.25rem 1.5rem;border:1px solid #d7b56d;border-radius:1rem;background:#f3ead7;color:var(--ink)}
+    .coffee-offer .small{margin-bottom:.35rem;color:#754125;font-weight:700}
+    .coffee-offer a{flex:0 0 auto;color:#17402f;font-weight:700;text-underline-offset:.2em}
+    @media(max-width:650px){.coffee-offer{align-items:flex-start;flex-direction:column;gap:.8rem;padding:1rem}}
     .price{font-family:"Source Serif 4",serif;font-weight:800;font-size:1.3rem}
     .price small{font-family:Archivo;font-weight:400;font-size:.75rem}
     .cafe .price{white-space:nowrap;flex:0 0 auto}
