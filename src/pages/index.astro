@@ -13,10 +13,6 @@ const cop = (n: number) => '$' + n.toLocaleString('es-CO');
 const cafes = products.filter(p => p.category === 'cafe' && !p.collection && !['bourbon', 'sl28'].includes(p.id));
 const navidad = products.filter(p => p.category === 'cafe' && p.collection === 'navidad');
 const sharedProcess = new Set(navidad.map(p => p.process)).size === 1 ? navidad[0]?.process : null;
-const bundles = [
-  { label: '3 bolsas · 250 g', was: 176000, now: 165000 },
-  { label: '3 bolsas · 340 g', was: 215000, now: 200000 },
-];
 const availableCafeCount = cafes.filter(p => p.available !== false).length;
 const cafeCount = availableCafeCount === 1 ? 'Un café' : `${new Intl.NumberFormat('es-CO').format(availableCafeCount)} cafés`;
 const shippingStartLabel = formatDate(config.shippingStartsAt, { day: 'numeric', month: 'long' });
@@ -105,8 +101,8 @@ const filtros = products.filter(p => p.category === 'filtro');
       </div>
       <p class="shipping-summary">{shippingSummary} El costo exacto aparece al indicar el destino.</p>
       <aside class="coffee-offer" aria-label="Descuento por varios cafés">
-        <div><p class="small">Un café sabe bien. Dos, aún mejor.</p><p>Pregunta por el precio especial al llevar dos cafés o al combinar tu pedido con Ombligón Amarillo o Bourbon Ají.</p></div>
-        <a href={`https://wa.me/${config.whatsapp}?text=${encodeURIComponent('Hola, quisiera conocer el precio especial por llevar dos cafés o combinarlos con Ombligón Amarillo o Bourbon Ají.')}`} target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
+        <div><p class="small">Combos de Navidad con descuento</p><p>Lleva Java y Bourbon Rojo juntos, o combínalos con Ombligón Amarillo o Bourbon Ají para obtener un precio especial.</p></div>
+        <a href={`https://wa.me/${config.whatsapp}?text=${encodeURIComponent('Hola, quisiera conocer el precio con descuento por Java y Bourbon Rojo, y las opciones de combo con Ombligón Amarillo o Bourbon Ají.')}`} target="_blank" rel="noopener">Consultar combos por WhatsApp ↗</a>
       </aside>
     </section>
 
@@ -158,17 +154,16 @@ const filtros = products.filter(p => p.category === 'filtro');
         <div class="collection-copy">
           <svg class="gift" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="19" width="36" height="8" rx="1.5"/><path d="M9 27v15a2 2 0 0 0 2 2h26a2 2 0 0 0 2-2V27M24 19v25"/><path d="M24 19c-3-9-13-9-13-3.5S20 19 24 19Zm0 0c3-9 13-9 13-3.5S28 19 24 19Z"/></svg>
           <div>
-            <p class="small">Colección de Navidad</p>
-            <h3>Los tres cafés, juntos</h3>
-            <p>Unidades limitadas por variedad.</p>
+            <p class="small">Combos de Navidad</p>
+            <h3>Elige tu combinación</h3>
+            <p>Pregunta por el precio especial de cada combo.</p>
           </div>
         </div>
-        <div class="bundle-prices" aria-label="Precios de la colección completa">
-          {bundles.map(b => (
-            <div class="bundle-price"><span>{b.label}</span><s>{cop(b.was)}</s><strong>{cop(b.now)}</strong><em>Ahorras {cop(b.was - b.now)}</em></div>
-          ))}
+        <div class="bundle-prices" aria-label="Opciones de combos con descuento">
+          <div class="bundle-price"><span>Java + Bourbon Rojo</span><strong>Precio especial</strong></div>
+          <div class="bundle-price"><span>Java + Bourbon Rojo + Ombligón Amarillo o Bourbon Ají</span><strong>Precio especial</strong></div>
         </div>
-        <a class="btn collection-cta" href={`https://wa.me/${config.whatsapp}?text=${encodeURIComponent('Hola, quiero separar la colección completa ØPPOSITE Christmas Drop. ¿Me ayudan con el pedido?')}`} target="_blank" rel="noopener">Separar colección por WhatsApp</a>
+        <a class="btn collection-cta" href={`https://wa.me/${config.whatsapp}?text=${encodeURIComponent('Hola, quiero conocer el precio con descuento de los combos de Navidad.')}`} target="_blank" rel="noopener">Consultar precio por WhatsApp</a>
       </aside>
     </section>
 
