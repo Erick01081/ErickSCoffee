@@ -94,7 +94,7 @@ const filtros = products.filter(p => p.category === 'filtro');
               </label>}
               {p.available !== false
                 ? <button class="btn add reserve" data-id={p.id} data-size="250">Reservar · 250 g</button>
-                : <p class="coming-soon" role="status">Próximamente</p>}
+                : <p class="coming-soon" role="status">Agotado</p>}
             </div>
           </article>
         ))}
