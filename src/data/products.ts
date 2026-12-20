@@ -17,7 +17,7 @@ export type Product = {
 };
 
 export const products: Product[] = [
-  { id: 'ombligon', category: 'cafe', theme: 'sol', logoColor: '#17402F', name: 'Ombligón Amarillo', price: 57000, price340: 61000,
+  { id: 'ombligon', category: 'cafe', theme: 'sol', logoColor: '#17402F', name: 'Ombligón Amarillo', available: false, price: 57000, price340: 61000,
     variety: 'Ombligón Amarillo', altitude: 1600,
     img: '/img/ombligon-served.webp', gallery: ['/img/ombligon-served.webp', '/img/ombligon.webp'], tag: 'El de las sobremesas que se alargan', process: 'Natural',
     why: 'El Ombligón Amarillo nos pareció único: es sumamente expresivo, muy dulce y fácil de beber, con un retrogusto que pocas veces hemos experimentado. Jhonatan y Johanny están al frente de la finca Nuevo Sol, buscando procesos innovadores; este café es un gran ejemplo de esa búsqueda.',
